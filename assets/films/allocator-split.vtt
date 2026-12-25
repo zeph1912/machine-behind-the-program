@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+We have bytes 640 through 703 free. If a program asks for 13 bytes, how many can we reuse?
+
+00:00:09.000 --> 00:00:18.000
+Allow eight bytes for the header. With 13 bytes of payload, the block needs at least 21 bytes.
+
+00:00:18.000 --> 00:00:26.000
+Block sizes must be multiples of eight. Add three bytes of padding to reach 24.
+
+00:00:26.000 --> 00:00:35.000
+That leaves 40 bytes starting at 664. The minimum free block is 16 bytes, so the split works.
+
+00:00:35.000 --> 00:00:42.000
+Now the program asks for 17 bytes. With the header, that comes to 25.
+
+00:00:42.000 --> 00:00:50.000
+Round up to 32 bytes. Splitting here would leave just eight bytes of the free block.
+
+00:00:50.000 --> 00:00:58.000
+Eight is below the minimum of 16. The allocator gives the second request all 40 bytes.
+
+00:00:58.000 --> 00:01:07.000
+The two allocations use 24 and 40 bytes. Even the unused space inside them is unavailable for another request.

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Can adding one cause overflow even when no carry leaves the adder? Start at 0111, or 7.
+
+00:00:09.000 --> 00:00:19.000
+Each of the three low bits is a one. Adding one clears each in turn and passes a carry to the left.
+
+00:00:19.000 --> 00:00:29.000
+The carry reaches the top bit and changes its zero to a one. The result is 1000, with carry out zero.
+
+00:00:29.000 --> 00:00:36.000
+Read 1000 as unsigned and it means 8. That fits in four unsigned bits.
+
+00:00:36.000 --> 00:00:44.000
+The signed range ends at 7. The exact sum, positive 8, lies one step beyond it.
+
+00:00:44.000 --> 00:00:53.000
+In two’s complement the top bit weighs −8. The hardware result lands at the other end of the range.
+
+00:00:53.000 --> 00:01:00.000
+The hardware kept four bits. In C, signed addition that overflows has undefined behavior.

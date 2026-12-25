@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+When main calls f, how does the processor know where to resume in main?
+
+00:00:07.000 --> 00:00:16.000
+In this example, the instruction after call f is at 0x4015. The processor saves that address on the stack.
+
+00:00:16.000 --> 00:00:23.000
+Now f calls g. When g returns, which instruction in f should run next?
+
+00:00:23.000 --> 00:00:31.000
+The instruction after call g is at 0x4025. The processor pushes 0x4025 onto the stack.
+
+00:00:31.000 --> 00:00:40.000
+The stack grows downward in this diagram. The last address saved, 0x4025, is at the top of the stack.
+
+00:00:40.000 --> 00:00:48.000
+When g returns, the processor pops 0x4025 from the stack and resumes f at that address.
+
+00:00:48.000 --> 00:00:57.000
+Now f is ready to return. The address saved by the call in main, 0x4015, is back on top.
+
+00:00:57.000 --> 00:01:05.000
+The processor pops 0x4015 and resumes main at the instruction just after the call to f.

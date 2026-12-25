@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+A branch enters fetch behind two older instructions, A and B. What if the processor chooses the wrong path?
+
+00:00:09.000 --> 00:00:18.000
+The processor predicts the branch will not be taken. In cycle 2 it fetches the next instruction, a store.
+
+00:00:18.000 --> 00:00:26.000
+In cycle 3 the processor fetches an add instruction. The branch has reached the execute stage.
+
+00:00:26.000 --> 00:00:36.000
+At the end of cycle 3 the branch turns out to be taken. The next fetch must use the target address.
+
+00:00:36.000 --> 00:00:44.000
+The processor discards the store and add instructions before they can change memory or a register.
+
+00:00:44.000 --> 00:00:54.000
+In cycle 4 the processor fetches the first instruction at the branch target. Two empty slots, or bubbles, follow the branch.
+
+00:00:54.000 --> 00:01:02.000
+In cycle 5, B has finished and the target reaches decode. The bubbles keep moving.
+
+00:01:02.000 --> 00:01:11.000
+The target executes in cycle 6. Fetching it in cycle 4 instead of cycle 2 cost two cycles.

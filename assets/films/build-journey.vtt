@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+How do the letters in printf("Hi") travel from a C source file to the terminal?
+
+00:00:08.000 --> 00:00:16.000
+Start with the two letters inside the quotes. In ASCII, H is 0x48 and i is 0x69.
+
+00:00:16.000 --> 00:00:23.000
+After preprocessing, the compiler translates the C code into assembly language in hi.s.
+
+00:00:23.000 --> 00:00:30.000
+The assembler encodes the instructions. The object file hi.o also holds the message.
+
+00:00:30.000 --> 00:00:38.000
+The linker connects the call to the C library. Has the executable printed anything yet?
+
+00:00:38.000 --> 00:00:46.000
+Only when we run it does the operating system map its code and data into a process.
+
+00:00:46.000 --> 00:00:54.000
+When the program exits normally, the C library sends any buffered output to the terminal.
+
+00:00:54.000 --> 00:01:01.000
+The terminal receives 0x48 and 0x69 and displays Hi.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+A loop usually branches back to the top. Will one exit change the next prediction?
+
+00:00:08.000 --> 00:00:18.000
+The counter starts at 3. States 2 and 3 predict taken (T). States 0 and 1 predict not taken (N).
+
+00:00:18.000 --> 00:00:26.000
+The first branch is taken. We would add one, but the counter stops at 3.
+
+00:00:26.000 --> 00:00:34.000
+The next branch is taken too. The prediction is right again, and the counter stays at 3.
+
+00:00:34.000 --> 00:00:44.000
+On the third visit, the loop exits. The branch was not taken, so the counter drops from 3 to 2.
+
+00:00:44.000 --> 00:00:52.000
+The loop runs again. State 2 still predicts taken, correctly this time. The counter returns to 3.
+
+00:00:52.000 --> 00:01:02.000
+Look back at the exit. It took one step to weaken the prediction and would take another to reverse it.
+
+00:01:02.000 --> 00:01:10.000
+The predictor got three of four branches right. Its only mistake came at the loop exit.

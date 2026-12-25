@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Does a halfway value always round up? With three significant bits, the neighbors here are 1, 1.25, 1.50 and 1.75.
+
+00:00:11.000 --> 00:00:20.000
+The number 1.125 sits exactly halfway between 1 and 1.25. Each neighbor is 0.125 away.
+
+00:00:20.000 --> 00:00:29.000
+Look at the last binary digit we would keep. It’s zero in 1.00 and one in 1.01.
+
+00:00:29.000 --> 00:00:37.000
+At a tie we choose the neighbor ending in zero. This time 1.125 rounds down to 1.
+
+00:00:37.000 --> 00:00:44.000
+Now try 1.375. It’s exactly 0.125 away from both 1.25 and 1.50.
+
+00:00:44.000 --> 00:00:52.000
+Their binary significands are 1.01 and 1.10. This time the upper neighbor ends in zero.
+
+00:00:52.000 --> 00:01:00.000
+So 1.375 rounds up to 1.50. Both ties went to the neighbor with an even last bit.

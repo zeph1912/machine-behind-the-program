@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+If the loop adds four numbers, how many times does it test i? Start with i and sum both zero.
+
+00:00:10.000 --> 00:00:19.000
+Zero is less than four. Adding zero leaves the sum at zero, then we increment i to one.
+
+00:00:19.000 --> 00:00:28.000
+One passes the test. We add one to get a sum of one and advance i to two.
+
+00:00:28.000 --> 00:00:36.000
+Two is still less than four. Adding two brings the sum to three, and i becomes three.
+
+00:00:36.000 --> 00:00:45.000
+Three passes too. Add three to get six and increment i to four. Where does control go now?
+
+00:00:45.000 --> 00:00:55.000
+We return to the test. Four is equal to four, so the condition is false and we exit without adding four.
+
+00:00:55.000 --> 00:01:03.000
+We made five tests and four additions. The final index is four and the sum is six.

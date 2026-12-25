@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Which byte of 0x12345678 goes at address 100? Split the value into 12, 34, 56 and 78 in hex.
+
+00:00:10.000 --> 00:00:18.000
+Little-endian storage starts with the least significant byte. That puts 78 at address 100.
+
+00:00:18.000 --> 00:00:27.000
+The next byte, 56, goes at 101. Its two hexadecimal digits stay in the same order.
+
+00:00:27.000 --> 00:00:35.000
+Now place 34 at 102. We’re moving through memory one byte at a time.
+
+00:00:35.000 --> 00:00:44.000
+The most significant byte, 12, lands at 103. In address order we have 78, 56, 34, 12.
+
+00:00:44.000 --> 00:00:52.000
+Big-endian storage starts with 12 at address 100, followed by 34, 56 and 78.
+
+00:00:52.000 --> 00:01:00.000
+Read each row using its own byte order and both give us the same integer, 0x12345678.

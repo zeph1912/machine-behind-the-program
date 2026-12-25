@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+The translation lookaside buffer (TLB) caches page translations. If it starts empty, must the first read go to disk?
+
+00:00:09.000 --> 00:00:17.000
+Walk the page table for page 1. Its entry is present and points to frame 5.
+
+00:00:17.000 --> 00:00:25.000
+Cache that translation in the TLB and read frame 5. The data was already in RAM.
+
+00:00:25.000 --> 00:00:33.000
+Now read page 2. The TLB knows only about page 1, so this read also misses.
+
+00:00:33.000 --> 00:00:41.000
+This time the page table says the page is absent. The processor raises a page fault.
+
+00:00:41.000 --> 00:00:50.000
+The operating system checks the address. Page 2 has a valid mapping backed by a file on disk.
+
+00:00:50.000 --> 00:00:58.000
+The handler loads the contents of page 2 into a free frame in RAM, frame 6.
+
+00:00:58.000 --> 00:01:07.000
+The handler marks the entry present and maps page 2 to frame 6. The processor retries the read.
+
+00:01:07.000 --> 00:01:15.000
+The walk now succeeds. The TLB gains the new mapping, and the read reaches frame 6.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+A holds 5 in both cache and RAM. Why might reading B require a write as well?
+
+00:00:08.000 --> 00:00:16.000
+The CPU stores 7 in A. The write hits in the cache and marks the line dirty.
+
+00:00:16.000 --> 00:00:25.000
+RAM still holds 5. If we threw away the cache line now, we would lose the new value.
+
+00:00:25.000 --> 00:00:33.000
+The CPU requests B. This read misses, and B needs the line that holds A.
+
+00:00:33.000 --> 00:00:41.000
+First, write the modified block back to A’s location in RAM. Both copies now hold 7.
+
+00:00:41.000 --> 00:00:48.000
+The cache can safely replace A. The requested block B holds 9 in RAM.
+
+00:00:48.000 --> 00:00:56.000
+Bring B into the cache. The new line starts clean because its contents match RAM.
+
+00:00:56.000 --> 00:01:04.000
+The CPU receives 9. That single read miss required two block transfers, one in each direction.

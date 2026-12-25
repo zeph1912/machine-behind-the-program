@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+What number do bits 5 through 3 hold in 0xb6? Counting from bit zero on the right gives 110.
+
+00:00:10.000 --> 00:00:19.000
+Put ones under those three positions and zeros everywhere else. That makes the mask 0011 1000, or 0x38.
+
+00:00:19.000 --> 00:00:27.000
+AND keeps each bit where the mask has a one. It clears the rest, leaving 0011 0000.
+
+00:00:27.000 --> 00:00:35.000
+The two ones still stand for 32 and 16. That’s why the masked byte is 48.
+
+00:00:35.000 --> 00:00:43.000
+The field ends at bit 3. Shift it right once and its low end reaches bit 2.
+
+00:00:43.000 --> 00:00:50.000
+Another shift brings the low end to bit 1. The field still reads 110.
+
+00:00:50.000 --> 00:01:00.000
+The third shift brings it to bit 0. Now the two ones stand for 4 and 2, giving us 6.

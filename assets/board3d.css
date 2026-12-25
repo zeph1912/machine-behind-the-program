@@ -1,0 +1,38 @@
+.b3d-shell{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--panel);margin:1rem 0}
+.b3d-camera{display:flex;flex-wrap:wrap;gap:.35rem;padding:.7rem;border-bottom:1px solid var(--line);background:var(--panel-soft)}
+.b3d-camera button{min-height:40px;padding:.4rem .65rem;font-size:.83rem}
+.b3d-viewport{height:540px;position:relative;overflow:hidden;background:#eef3f3;isolation:isolate}
+.b3d-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.b3d-canvas:active{cursor:grabbing}
+.b3d-canvas:focus-visible{outline:3px solid #1d6292;outline-offset:-4px}
+.b3d-labels{position:absolute;inset:0;pointer-events:none}
+.b3d-wire-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.b3d-wire-preview line{stroke:#b9760b;stroke-width:4;stroke-dasharray:7 4;stroke-linecap:round}
+.b3d-labels button,.b3d-labels .b3d-pin-dot{position:absolute;left:0;top:0;margin:0;box-sizing:border-box}
+.b3d-labels button{pointer-events:auto}
+.b3d-labels .b3d-pin-dot{pointer-events:none}
+.b3d-chip-label{display:flex;flex-direction:column;gap:2px;max-width:158px;min-width:94px;min-height:40px;padding:5px 7px!important;background:rgba(255,255,248,.96)!important;color:#15364b!important;border:1px solid #7d969f!important;border-radius:5px!important;box-shadow:0 2px 6px #0c314526;font:600 12px var(--sans)!important;line-height:1.25!important;text-align:center;white-space:normal}
+.b3d-chip-label small{display:block;font:500 10px var(--mono);color:#23465b;max-width:146px}
+.b3d-chip-label.selected{border:2px solid #91600c!important}
+.b3d-chip-label:focus-visible,.b3d-pin-dot:focus-visible{outline:3px solid #175f95!important;outline-offset:3px}
+.b3d-pin-dot{width:24px;height:24px;min-height:24px!important;min-width:24px!important;padding:0!important;border:2px solid #5f4a22!important;border-radius:50%!important;background:#e5c583!important;box-shadow:0 1px 3px #1235;z-index:2}
+.b3d-pin-dot::after{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#443617;margin:auto}
+.b3d-pin-dot.selected{outline:3px solid #bb7209;outline-offset:2px}
+.b3d-caption{margin:0!important;padding:.65rem .9rem;border-top:1px solid var(--line);font:600 .9rem var(--sans)}
+.b3d-module-picker{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding:.5rem .9rem;font-size:.88rem;font-weight:650}
+.b3d-module-picker select{min-height:44px;max-width:100%;font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line-strong);border-radius:5px;padding:.45rem}
+.b3d-ports{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.65rem .9rem;background:var(--panel-soft)}
+.b3d-port-title{flex-basis:100%;font-size:.88rem}
+.b3d-port{min-height:44px;padding:.45rem .65rem;font-size:.83rem}
+.b3d-pin-status{margin:0!important;min-height:2.5rem;padding:.65rem .9rem;font-size:.86rem}
+.b3d-pin-dot[hidden]{display:none!important}
+.b3d-compact .b3d-viewport{height:350px}
+.b3d-compact .b3d-chip-label:not(.selected){visibility:hidden;pointer-events:none}
+.b3d-compact .b3d-chip-label{max-width:180px;min-width:66px;font-size:12px!important;padding:6px!important}
+.b3d-compact .b3d-chip-label.selected{left:50%!important;top:14px!important;transform:translate(-50%,0)!important}
+.b3d-compact .b3d-chip-label small{font-size:11px;max-width:170px}
+.b3d-compact .b3d-camera button{min-height:44px;font-size:.78rem}
+.b3d-compact .b3d-port{flex:1 1 130px}
+.b3d-compact .b3d-pin-dot{width:24px;height:24px;min-width:24px!important;min-height:24px!important}
+@media(prefers-reduced-motion:reduce){.b3d-shell *{animation:none!important;transition:none!important}}
+@media print{.b3d-shell{display:none}}

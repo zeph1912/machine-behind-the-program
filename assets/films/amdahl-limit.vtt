@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+How much can we shorten a ten-second job if we can improve just six seconds of it?
+
+00:00:09.000 --> 00:00:18.000
+The last four seconds stay the same. Keep an eye on that end of the bar.
+
+00:00:18.000 --> 00:00:27.000
+Suppose the first part runs three times as fast. How long will the whole job take?
+
+00:00:27.000 --> 00:00:36.000
+Six seconds become two. Add the other four seconds and we get six in all.
+
+00:00:36.000 --> 00:00:45.000
+Divide the original ten seconds by six. The whole job runs about 1.67 times as fast.
+
+00:00:45.000 --> 00:00:53.000
+Even if the first part took no time at all, four seconds would remain.
+
+00:00:53.000 --> 00:01:00.000
+Ten divided by four gives the limit. The greatest possible speedup here is 2.5.

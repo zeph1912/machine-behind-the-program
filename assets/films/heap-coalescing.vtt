@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+A request needs 12 consecutive units. Can we use the two free blocks between A and B?
+
+00:00:08.000 --> 00:00:16.000
+Each free block holds only eight units. Neither can take the whole request on its own.
+
+00:00:16.000 --> 00:00:24.000
+The blocks touch. The allocator removes the boundary and records one free block of 16 units.
+
+00:00:24.000 --> 00:00:32.000
+Allocate 12 units from that block and leave four free. Neither live object had to move.
+
+00:00:32.000 --> 00:00:41.000
+Now look at the lower heap. The two free blocks still total 16, but X sits between them.
+
+00:00:41.000 --> 00:00:49.000
+Try placing the request from either end. In both positions it would overlap the live object X.
+
+00:00:49.000 --> 00:00:56.000
+The largest contiguous space is only eight units, so the request cannot fit here.
+
+00:00:56.000 --> 00:01:04.000
+Coalescing joins neighbors. It leaves live objects where they are, even when they split the free space.

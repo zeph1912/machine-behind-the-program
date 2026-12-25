@@ -1,0 +1,22 @@
+:root{--fs-body:18px;--fs-ui:16px;--fs-data:16px;--fs-small:15px;--fs-label:14px}
+:where(#reading) :is(td,th,label,caption,dt,dd,summary,select,option,input,textarea,button){font-size:var(--fs-ui)}
+:where(#reading) :is(small,.small){font-size:var(--fs-small)}
+#reading .eyebrow{font-size:var(--fs-label)}
+pre code{font-size:inherit}
+.book-section>h2 span,.book-diagram .diagram-link,.book-diagram .diagram-help{font-size:var(--fs-small)}
+.build-project label,.tiny-program label,.tiny-memory-label,.build-project input[type=file]{font-size:var(--fs-ui)}
+.data-table table,.metrics-table,.model-view table,.bench-details table,.tiny-computer table,.build-project table table{font-size:var(--fs-data)}
+.data-table :is(td,th),.metrics-table :is(td,th),.bench-details :is(td,th){font-size:inherit}
+.code-example figcaption,.film ol,.references,.chapter-contents ul,.book-diagram details{font-size:var(--fs-small)}
+pre,.build-project textarea,.tiny-source{font-size:15.5px}
+.bench-values{font-size:var(--fs-data)}
+.board-workbench :is(label,button,select,input,summary){font-size:var(--fs-ui)}
+.board-workbench small{font-size:var(--fs-small)}
+.b3d-camera button,.b3d-port,.b3d-pin-status,.b3d-module-picker,.b3d-port-title,.b3d-caption{font-size:var(--fs-ui)}
+.model-form label,.model-transport label,.model-transport button,.tiny-controls button,.lab-actions button{font-size:var(--fs-ui)}
+.model-caption p,.trace-list,.lab-feedback,.lab-contract,.tiny-component-detail,.tiny-event,.machine-details{font-size:var(--fs-ui)}
+.state-data,.tiny-flags,.tiny-state span,.build-project .project-meta{font-size:var(--fs-small)}
+.tiny-memory button{font-size:15px}.tiny-memory small{font-size:13px}
+.journey-stages b,.journey-stages small,.journey-stages .current::after{font-size:var(--fs-small)}
+@media(max-width:760px){:root{--fs-ui:15.5px;--fs-data:15px;--fs-small:14.5px}.data-table{font-size:var(--fs-data)}}
+@media(max-width:420px){.model-transport label{flex-wrap:wrap;white-space:normal}.model-transport input[type=range]{flex:1 1 7rem;min-width:0}}

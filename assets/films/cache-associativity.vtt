@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+The direct-mapped cache has four sets of one line each. The two-way cache has two sets of two lines each.
+
+00:00:10.000 --> 00:00:18.000
+Both caches start empty. The first read puts block 0 in set 0 of each cache.
+
+00:00:18.000 --> 00:00:28.000
+Block 4 also maps to set 0 in both caches. Dividing 4 by either 4 or 2 leaves a remainder of 0.
+
+00:00:28.000 --> 00:00:37.000
+In the direct-mapped cache, block 4 replaces block 0. In the two-way cache, set 0 has room for both.
+
+00:00:37.000 --> 00:00:45.000
+Read block 0 again. Both caches still have unused lines, but which one kept block 0?
+
+00:00:45.000 --> 00:00:52.000
+The direct-mapped cache misses again. The two-way cache finds 0 in its first way.
+
+00:00:52.000 --> 00:01:01.000
+The last read asks for block 4. The direct-mapped cache reloads it. The two-way cache still has it.
+
+00:01:01.000 --> 00:01:09.000
+Direct mapping gave four misses. Two ways cut that to two misses with the same total capacity.

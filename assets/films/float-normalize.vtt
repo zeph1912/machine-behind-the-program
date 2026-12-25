@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+How does 6.5 fit into binary32? Four plus two plus a half gives us 110.1 in binary.
+
+00:00:09.000 --> 00:00:19.000
+Move the point one place left to get 11.01. We halved the significand, so we multiply by two.
+
+00:00:19.000 --> 00:00:28.000
+Move left once more. Now 1.101 times two squared gives the same 6.5, with one digit before the point.
+
+00:00:28.000 --> 00:00:36.000
+The number is positive, so the sign bit is zero. A normal number’s leading one is implicit.
+
+00:00:36.000 --> 00:00:44.000
+Add the binary32 bias of 127 to the exponent 2. We store 129, or 10000001 in binary.
+
+00:00:44.000 --> 00:00:53.000
+The fraction starts with the three digits after the point, 101. Twenty zeros fill out the 23 bits.
+
+00:00:53.000 --> 00:01:00.000
+Read all 32 bits together and we get 0x40d00000. This encoding represents 6.5 exactly.

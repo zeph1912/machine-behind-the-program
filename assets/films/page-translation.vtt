@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Where does a read from virtual address 0x1234 go? Each page contains 256 bytes.
+
+00:00:07.000 --> 00:00:15.000
+An eight-bit offset selects any of those bytes. The last two hexadecimal digits give the offset, 0x34.
+
+00:00:15.000 --> 00:00:23.000
+The high byte, 0x12, identifies the virtual page. Use that number to find the page-table entry.
+
+00:00:23.000 --> 00:00:30.000
+The entry is present, permits reads and maps this page to physical frame 0xa0.
+
+00:00:30.000 --> 00:00:39.000
+Put the frame number in the high byte of the physical address. That selects the start of the frame.
+
+00:00:39.000 --> 00:00:47.000
+Carry the offset 0x34 straight across. It already identifies the right byte within the frame.
+
+00:00:47.000 --> 00:00:54.000
+Multiply 0xa0 by 256 and add 0x34. The physical address is 0xa034.
+
+00:00:54.000 --> 00:01:02.000
+The high byte changed. The selected byte is still 52 bytes from the start of its page.

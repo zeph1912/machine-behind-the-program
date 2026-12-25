@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Each aligned row of four elements fills our entire cache. Does it matter which way we read the array?
+
+00:00:09.000 --> 00:00:18.000
+Start with an empty cache. Reading element 0 brings in the whole row, including 1, 2 and 3.
+
+00:00:18.000 --> 00:00:26.000
+Read those three neighbors in order. All three accesses hit because the row is still there.
+
+00:00:26.000 --> 00:00:34.000
+Each new row costs one miss. The full row scan gives four misses and twelve hits.
+
+00:00:34.000 --> 00:00:42.000
+Empty the cache and keep the same array in memory. This time, follow the columns.
+
+00:00:42.000 --> 00:00:51.000
+Read 0, 4, 8 and 12. Each belongs to a different row, so each needs a new line.
+
+00:00:51.000 --> 00:01:00.000
+By the time we return for element 1, row 3 has replaced row 0. The second column misses too.
+
+00:01:00.000 --> 00:01:08.000
+All sixteen column reads miss. Reading across rows let us use the neighbors before they were evicted.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+We read bytes 0, 16 and 0. With four empty lines, can this cache keep both blocks?
+
+00:00:08.000 --> 00:00:16.000
+Each block holds four bytes. Two bits select the byte, and two more select the set.
+
+00:00:16.000 --> 00:00:25.000
+Byte 0 is in block 0. Set 0 is empty, so the read misses and installs tag 0.
+
+00:00:25.000 --> 00:00:33.000
+Divide 16 by four. Block 4 also selects set 0, but its tag is 1.
+
+00:00:33.000 --> 00:00:40.000
+The tags differ. The second read misses and block 4 replaces block 0.
+
+00:00:40.000 --> 00:00:48.000
+Read byte 0 again. The set bits still select set 0. Which tag is there now?
+
+00:00:48.000 --> 00:00:57.000
+The cache holds tag 1. We need tag 0, so the third read misses and reloads block 0.
+
+00:00:57.000 --> 00:01:04.000
+All three reads missed. Direct mapping left the other three lines unused throughout.

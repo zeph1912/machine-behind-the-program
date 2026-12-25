@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+LOAD writes R1. The following ADD needs R1. Can it use the result in cycle 4?
+
+00:00:08.000 --> 00:00:16.000
+In cycle 3, LOAD calculates the address. ADD decodes and will need R1 when it starts executing.
+
+00:00:16.000 --> 00:00:26.000
+In cycle 4, LOAD reads memory and ADD waits in decode. The empty slot in the execute stage is called a bubble.
+
+00:00:26.000 --> 00:00:35.000
+Memory returns 42 at the end of cycle 4. That was too late for the start of this cycle.
+
+00:00:35.000 --> 00:00:43.000
+The processor forwards 42 directly from the memory stage to the execute stage for cycle 5.
+
+00:00:43.000 --> 00:00:51.000
+Now ADD can execute in cycle 5, while LOAD writes the same value to R1.
+
+00:00:51.000 --> 00:00:59.000
+LOAD has finished. In cycle 6, ADD passes through the memory stage without reading memory.
+
+00:00:59.000 --> 00:01:06.000
+ADD writes R3 in cycle 7. Forwarding kept the delay to one cycle.

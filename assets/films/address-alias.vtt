@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Can writing to address 0x14c change what we read at 0x24c? These pages hold 64 bytes each.
+
+00:00:08.000 --> 00:00:16.000
+Divide each address by 64. We get pages 5 and 9, both with an offset of 12.
+
+00:00:16.000 --> 00:00:24.000
+Both pages map to frame 3. Page 5 allows reads and writes. Page 9 allows only reads.
+
+00:00:24.000 --> 00:00:32.000
+Frame 3 starts at byte 192. Add 12 and both addresses reach physical byte 204, or 0x0cc.
+
+00:00:32.000 --> 00:00:41.000
+Write 7 through page 5. The permission check passes, and the shared byte changes from 0 to 7.
+
+00:00:41.000 --> 00:00:48.000
+Now read through page 9. This mapping permits a read. What value comes back?
+
+00:00:48.000 --> 00:00:55.000
+The read returns 7. Both virtual addresses refer to the very same byte.
+
+00:00:55.000 --> 00:01:03.000
+A write through page 9 still fails. Each mapping has its own permissions, even for shared storage.

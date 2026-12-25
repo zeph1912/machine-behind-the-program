@@ -1,0 +1,65 @@
+.project-reference {
+  margin-block: 1.25rem;
+  padding: .9rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.project-reference > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.project-reference[open] > summary {
+  margin-bottom: 1rem;
+}
+.project-reference .project-ref-subsection {
+  margin-block: .9rem;
+  padding-block: .45rem;
+}
+.project-reference .project-ref-subsection > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.project-reference p,
+.project-reference li,
+.project-reference td,
+.project-reference th {
+  overflow-wrap: anywhere;
+}
+.project-reference pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.project-ref-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-block: 1rem;
+}
+.project-ref-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.project-ref-table-wrap caption {
+  text-align: left;
+  font-weight: 600;
+  margin-block: 0 .5rem;
+}
+.project-ref-table-wrap th,
+.project-ref-table-wrap td {
+  border: 1px solid currentColor;
+  padding: .5rem;
+  text-align: left;
+  vertical-align: top;
+  min-width: 6rem;
+}
+.project-reference :focus-visible,
+.project-ref-table-wrap:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .project-reference { padding: .65rem; }
+}

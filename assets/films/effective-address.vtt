@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Where does 16(base,index,8) point? The base holds 0x1000, the index holds 3 and the scale is 8.
+
+00:00:08.000 --> 00:00:16.000
+Multiply the index by the scale. Three steps of eight bytes give 24 bytes, or 0x18.
+
+00:00:16.000 --> 00:00:25.000
+Add 0x18 to the base and we reach 0x1018. There’s still one part of the address to account for.
+
+00:00:25.000 --> 00:00:34.000
+The 16 before the parentheses is a decimal displacement, or 0x10. Do we stop at 0x1018 or 0x1028?
+
+00:00:34.000 --> 00:00:42.000
+Advance another sixteen bytes. The effective address is 0x1000 plus 0x18 plus 0x10, or 0x1028.
+
+00:00:42.000 --> 00:00:51.000
+With leaq, the processor gives us the number 0x1028. It can do that without reading the data there.
+
+00:00:51.000 --> 00:01:00.000
+A movq load reads eight bytes at 0x1028. We need their contents to know the value it returns.

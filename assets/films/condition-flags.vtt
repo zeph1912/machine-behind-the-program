@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Can 0x80 be both above and less than 0x01? Read that first byte as unsigned 128 or signed −128.
+
+00:00:09.000 --> 00:00:18.000
+An eight-bit x86 CMP subtracts 0x01 from 0x80 to set flags. The difference is 0x7f. Both operands stay intact.
+
+00:00:18.000 --> 00:00:29.000
+Subtracting 1 from 128 needs no borrow, so the carry flag (CF) is 0. The result is nonzero, so the zero flag (ZF) is 0.
+
+00:00:29.000 --> 00:00:36.000
+The high bit of 0x7f is zero. That clears the sign flag, SF.
+
+00:00:36.000 --> 00:00:47.000
+The signed difference is −128 − 1 = −129. That is below the eight-bit minimum of −128, so the overflow flag (OF) is 1.
+
+00:00:47.000 --> 00:00:57.000
+JA jumps if the first unsigned value is above the second. CF and ZF are both zero, so 128 is above 1.
+
+00:00:57.000 --> 00:01:07.000
+JL tests whether SF and OF differ. They do, so this branch would also jump. Signed −128 is less than 1.

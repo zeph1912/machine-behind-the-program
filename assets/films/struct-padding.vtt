@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+The three members of Reading contain 13 bytes. Could we put the next array element 13 bytes away?
+
+00:00:09.000 --> 00:00:19.000
+The box marked k holds the one-byte member kind at offset 0. The double must start at a multiple of 8.
+
+00:00:19.000 --> 00:00:27.000
+Slide the double to offset 8. The int fits at 16, a multiple of 4.
+
+00:00:27.000 --> 00:00:35.000
+The compiler leaves seven padding bytes between kind and value. The last member ends at byte 19.
+
+00:00:35.000 --> 00:00:43.000
+That makes 20 bytes so far. Four bytes of tail padding bring the size to 24.
+
+00:00:43.000 --> 00:00:51.000
+Each array element now starts 24 bytes after the last, so every double stays aligned.
+
+00:00:51.000 --> 00:01:00.000
+Suppose we declare the double first, then the int and the char. Their offsets become 0, 8 and 12.
+
+00:01:00.000 --> 00:01:08.000
+Three tail bytes give a 16-byte stride. Code that uses the old offsets needs rebuilding.

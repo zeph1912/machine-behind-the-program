@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+How does adding 0001 to 0111 change every bit? Each full adder takes two bits and a carry.
+
+00:00:09.000 --> 00:00:19.000
+Start on the right with carry zero. One plus one makes two, so bit 0 sends a carry and writes zero.
+
+00:00:19.000 --> 00:00:30.000
+Bit 1 adds 1, 0 and the incoming 1. Again we get two, so the sum bit is zero and the carry is one.
+
+00:00:30.000 --> 00:00:39.000
+At bit 2 the same inputs give the same outputs. Another zero goes down and a one goes left.
+
+00:00:39.000 --> 00:00:48.000
+Bit 3 adds zero and zero to that carry. It writes a one and sends no further carry.
+
+00:00:48.000 --> 00:00:57.000
+Reading the sum from left to right gives 1000. As unsigned numbers, that’s 7 plus 1 equals 8.
+
+00:00:57.000 --> 00:01:07.000
+The final carry is zero. Each higher column had to wait for the carry from its neighbor on the right.

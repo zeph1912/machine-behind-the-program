@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+How do we keep −5 when we widen it? The original byte is 1111 1011, or 251 minus 256 when signed.
+
+00:00:10.000 --> 00:00:19.000
+Move the original eight bits into the low half of a sixteen-bit word. What fills the other half?
+
+00:00:19.000 --> 00:00:27.000
+Copy the sign bit, a one, into every new position. That gives 1111 1111 1111 1011.
+
+00:00:27.000 --> 00:00:36.000
+As an unsigned number that’s 65531. Subtract 65536 to read it as signed and we get −5 again.
+
+00:00:36.000 --> 00:00:45.000
+Try the same low byte a second time. Keep all eight original bits, including that one on the left.
+
+00:00:45.000 --> 00:00:55.000
+Fill the high byte with zeros this time. The new sign bit is zero, so the widened value is positive 251.
+
+00:00:55.000 --> 00:01:02.000
+Sign extension preserves the signed value, −5. Zero extension preserves the unsigned value, 251.

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+How do we write −5 in eight bits? Start with +5, or 0000 0101 in binary.
+
+00:00:10.000 --> 00:00:18.000
+Flip every bit. The two ones become zeros and the six zeros become ones.
+
+00:00:18.000 --> 00:00:27.000
+That gives 1111 1010. We still need to add one to get the two’s complement.
+
+00:00:27.000 --> 00:00:35.000
+The rightmost zero becomes a one. There’s no carry, so we have 1111 1011.
+
+00:00:35.000 --> 00:00:43.000
+Add the weights of the lower seven bits that are set. They contribute 123.
+
+00:00:43.000 --> 00:00:51.000
+In two’s complement the top bit contributes −128. Adding 123 gives us −5.
+
+00:00:51.000 --> 00:01:00.000
+Read the same bits as unsigned and the top bit contributes positive 128. The value becomes 251.

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Suppose p points to the first element of a three-element int array. Where does p + 1 point?
+
+00:00:10.000 --> 00:00:20.000
+Each int occupies four bytes. The values 10, 20 and 30 start at addresses 100, 104 and 108.
+
+00:00:20.000 --> 00:00:29.000
+One step skips an entire int. Adding four bytes to 100 takes us to 104.
+
+00:00:29.000 --> 00:00:37.000
+The expression p + 1 gives us a new address. The original pointer still holds 100.
+
+00:00:37.000 --> 00:00:45.000
+The star in *(p + 1) asks for the integer in bytes 104 through 107.
+
+00:00:45.000 --> 00:00:52.000
+The load reads those four bytes together and returns the second integer, 20.
+
+00:00:52.000 --> 00:01:00.000
+Use p + 1 for the address, 104. Use *(p + 1) for the value there, 20.

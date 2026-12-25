@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+How much time can we save by overlapping three instructions? Start with one instruction and five stages.
+
+00:00:08.000 --> 00:00:16.000
+With serial execution, instruction 2 waits for instruction 1 to finish. It uses cycles 6 through 10.
+
+00:00:16.000 --> 00:00:23.000
+Instruction 3 finishes at cycle 15. Each instruction spent five cycles in the processor.
+
+00:00:23.000 --> 00:00:31.000
+Now pipeline the same instructions. When instruction 1 reaches decode, instruction 2 can start fetching.
+
+00:00:31.000 --> 00:00:38.000
+In cycle 3, instruction 1 executes, instruction 2 decodes and instruction 3 enters fetch.
+
+00:00:38.000 --> 00:00:46.000
+Instruction 1 still finishes in cycle 5. The other two instructions are already well under way.
+
+00:00:46.000 --> 00:00:54.000
+With no stalls, instruction 2 finishes just one cycle later, at the end of cycle 6.
+
+00:00:54.000 --> 00:01:01.000
+Instruction 3 finishes in cycle 7. Overlap saves eight cycles across the three instructions.

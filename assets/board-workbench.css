@@ -1,0 +1,13 @@
+.board-workbench{margin:2rem 0;padding:1rem;border:1px solid var(--line-strong);background:var(--panel)}
+.board-workbench h3{margin-top:0}.board-workbench :is(input,select,button){font:inherit;min-height:44px;max-width:100%}
+.bench-inputs,.bench-connect,.bench-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:1rem 0}
+.bench-inputs label,.bench-connect label{display:grid;gap:.35rem;flex:1 1 160px;min-width:0}.bench-inputs input{width:100%;box-sizing:border-box}
+.bench-connect select{width:100%}.bench-status{min-height:1.5em}.bench-error{color:var(--red);font-weight:650}
+.bench-reading{border-left:3px solid var(--accent);padding:.1rem 1rem;background:var(--panel-soft)}.bench-reading h4{margin-bottom:.5rem}
+.bench-console{white-space:pre-wrap;overflow-wrap:anywhere}.bench-table-scroll{overflow-x:auto;max-width:100%}.bench-details table{width:100%;border-collapse:collapse;font-size:.9rem}
+.bench-details th,.bench-details td{padding:.6rem;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.bench-details summary{min-height:44px;display:list-item;padding:.5rem 0;cursor:pointer}.bench-values{display:grid;grid-template-columns:minmax(0,1fr) minmax(3rem,.4fr);gap:.4rem;font-family:var(--mono);font-size:.85rem}.bench-values dd{margin:0}.bench-values dt{overflow-wrap:anywhere}
+.board-workbench :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.board-workbench{padding:.6rem}.bench-inputs label,.bench-connect label{flex-basis:100%}.bench-actions button{flex:1 1 100%}.bench-details th,.bench-details td{padding:.4rem}.bench-reading{padding:.1rem .6rem}}
+@media(forced-colors:active){.bench-reading{border-color:Highlight}.bench-error{color:CanvasText}}
+@media print{.bench-inputs,.bench-connect,.bench-actions,.bench-board{display:none}.board-workbench{break-inside:avoid}}

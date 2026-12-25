@@ -1,0 +1,49 @@
+.tiny-board{background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;overflow:auto;scrollbar-gutter:stable}
+.tiny-board .machine-board{display:block;width:100%;min-width:860px;height:auto;background:var(--panel)}
+.tiny-board .machine-board text{fill:var(--text);font:400 16px var(--sans);pointer-events:none}
+.tiny-board .machine-board .tb-mono{font-family:var(--mono)}
+.tiny-board .machine-board .tb-small{font-size:14px}
+.tiny-board .machine-board .tb-title{font-size:21px;font-weight:650;letter-spacing:-.35px}
+.tiny-board .machine-board .tb-eyebrow{font-size:12px;font-weight:750;letter-spacing:1.6px;fill:var(--muted)}
+.tiny-board .machine-board .tb-status{font-size:17px;font-weight:650}
+.tiny-board .machine-board .tb-operation{font-size:20px;font-weight:700;fill:var(--accent)}
+.tiny-board .machine-board .tb-register-value{font-size:21px;font-weight:600}
+.tiny-board .machine-board .tb-alu-title{font-size:25px;font-weight:750}
+.tiny-board .tb-region{fill:none;stroke:var(--line);stroke-width:1.25;stroke-dasharray:5 5}
+.tiny-board .tb-memory-region{stroke-dasharray:none}
+.tiny-board .tb-outline{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.75}
+.tiny-board .tb-control{fill:var(--panel-soft)}
+.tiny-board .tb-alu-shape{fill:var(--accent-light);stroke:var(--accent)}
+.tiny-board .tb-translation-shape{fill:var(--panel-soft)}
+.tiny-board .tb-byte,.tiny-board .tb-flag{fill:var(--panel);stroke:var(--line);stroke-width:1}
+.tiny-board .tb-cache-row{fill:var(--panel-soft);stroke:none}
+.tiny-board .tb-cache-row.tb-valid{fill:var(--accent-light)}
+.tiny-board .tb-memory-back{fill:var(--panel-soft);stroke:var(--line-strong);stroke-width:1.5}
+.tiny-board .tb-memory-bank{fill:var(--panel-soft);stroke:var(--line);stroke-width:1}
+.tiny-board .tb-divider,.tiny-board .tb-footer-rule{fill:none;stroke:var(--line);stroke-width:1}
+.tiny-board .tb-terminal{fill:#142b3c;stroke:var(--line-strong);stroke-width:1.75}
+.tiny-board .machine-board .tb-terminal-text{fill:#f3f8fc}
+.tiny-board .tb-wire-halo{fill:none;stroke:var(--panel);stroke-width:8;stroke-linejoin:round}
+.tiny-board .tb-wire{fill:none;stroke:var(--line-strong);stroke-width:1.75;stroke-linejoin:round}
+.tiny-board .tb-arrow{fill:var(--line-strong)}
+.tiny-board .tb-arrow-active{fill:var(--accent)}
+.tiny-board .tb-signal .tb-wire{stroke-dasharray:4 4}
+.tiny-board .tb-route-active .tb-wire{stroke:var(--accent);stroke-width:3.5}
+.tiny-board .tb-junction{fill:var(--line-strong);stroke:var(--panel);stroke-width:1}
+.tiny-board .tb-junction-active{fill:var(--accent)}
+.tiny-board .tb-component{cursor:pointer}
+.tiny-board g.selected rect,.tiny-board g:focus rect{stroke-width:1}
+.tiny-board .tb-component.selected .tb-byte,.tiny-board .tb-component:focus .tb-byte,.tiny-board .tb-component.selected .tb-flag,.tiny-board .tb-component:focus .tb-flag,.tiny-board .tb-component.selected .tb-memory-bank,.tiny-board .tb-component:focus .tb-memory-bank{stroke:var(--line)}
+.tiny-board .tb-component.selected .tb-cache-row,.tiny-board .tb-component:focus .tb-cache-row{stroke:none}
+.tiny-board .tb-component.selected .tb-outline{stroke:var(--accent);stroke-width:3}
+.tiny-board .tb-component:hover .tb-outline{stroke:var(--accent);stroke-width:3}
+.tiny-board .tb-component:focus .tb-outline{stroke:var(--accent);stroke-width:4;stroke-dasharray:6 3}
+.tiny-board .tb-component:focus{outline:none}
+@media(forced-colors:active){.tiny-board .tb-outline,.tiny-board .tb-terminal,.tiny-board .tb-memory-bank,.tiny-board .tb-byte,.tiny-board .tb-flag{fill:Canvas;stroke:CanvasText}.tiny-board .machine-board .tb-terminal-text{fill:CanvasText}.tiny-board .tb-wire{stroke:CanvasText}.tiny-board .tb-wire-halo{stroke:Canvas}.tiny-board .tb-arrow,.tiny-board .tb-arrow-active,.tiny-board .tb-junction{fill:CanvasText}.tiny-board .tb-route-active .tb-wire,.tiny-board .tb-component.selected .tb-outline{stroke:Highlight}}
+@media print{.tiny-board{overflow:visible;break-inside:avoid}.tiny-board .machine-board{min-width:0}.tiny-board .tb-terminal{fill:#fff}.tiny-board .machine-board .tb-terminal-text{fill:#111}}
+
+
+.tiny-board-views{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .25rem}
+.tiny-board-views [aria-pressed=true]{border-color:var(--accent);background:var(--accent-light);font-weight:700}
+.tiny-three-host[hidden],.tiny-board[hidden]{display:none!important}
+@media print{.tiny-board-views{display:none}.tiny-board[hidden]{display:block!important}}
